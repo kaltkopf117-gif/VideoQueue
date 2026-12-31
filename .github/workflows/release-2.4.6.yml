@@ -1,0 +1,41 @@
+name: Publish VideoQueue 2.4.6
+on:
+  push:
+    branches: [release-v2.4.6]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c3ee07908ace619f92bedea28ef3b7f441542635
+          persist-credentials: false
+      - run: python3 build_release.py
+      - name: Publish verified source build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          asset=VideoQueue-2.4.6-RU-EN.zip
+          unzip -tq "$asset"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## VideoQueue 2.4.6 · Windows 10 / 11
+          
+          **Download VideoQueue-2.4.6-RU-EN.zip** under Assets. Extract the ZIP, run `install.cmd` and follow `INSTALL.en.txt`. Installation guides are available in English and Russian. The interface is in Russian.
+          
+          - See frame dimensions and orientation for HLS and DASH streams.
+          - Group matching HLS and DASH streams and filter short videos by duration.
+          - Get more specific HLS error messages.
+          
+          ## Установка и обновление
+          
+          Скачайте **VideoQueue-2.4.6-RU-EN.zip** в разделе Assets. Распакуйте архив, запустите `install.cmd` и следуйте файлу «Инструкция по установке VideoQueue.txt». Если расширение уже установлено, после обновления нажмите кнопку перезагрузки на его карточке в Chrome.
+          
+          - В сведениях о видео появились размеры кадра и ориентация.
+          - Совпадающие варианты HLS и DASH объединяются в одну карточку.
+          - Добавлен фильтр минимальной длительности. По умолчанию он отключён.
+          - Диагностика различает ошибки основного и дочернего плейлистов.
+          NOTES
+          gh release create v2.4.6 "$asset" --target c3ee07908ace619f92bedea28ef3b7f441542635 --title "VideoQueue 2.4.6" --notes-file "$RUNNER_TEMP/notes.md" --latest

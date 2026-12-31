@@ -1,0 +1,3 @@
+*.cmd -text
+*.png binary
+*.txt -text

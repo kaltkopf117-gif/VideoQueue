@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "VideoQueue",
+  "version": "2.4.6",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9fFtu9fzou7Ziqmx1fC2rZ/au5fZJW9uj5xQCqPicC0pdRvsnw2lFCQuCsFmBVh3jvcH3hSDh+Citat5MqRMF+SNoKjNj7BiffQ/9y4Aot56ugMXpYYB3S7nbZGc6MpA7TmlgZH2POMjI4kmSvvtDb3gl7qBVKV8Ci2/RFEeEKjbhAl/t3F6OvBUVr2xHqfVaDLzwY2h7ZDyxQNjEcwTLlHfCUzfp0Io92klCVPzZjJDDSfRRfci9dEAwSNR5Crp8P6oEHA224DqAwSPuA3fCvXBOvQfIHx44vbVXXNRPtGlGdq1tFeExU+kOYh/WRt8/HZa0vi1j+GdMH586kxHqQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting",
+    "webRequest",
+    "storage",
+    "webNavigation"
+  ],
+  "action": {
+    "default_title": "VideoQueue",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/VideoQueue-16.png",
+      "24": "icons/VideoQueue-24.png",
+      "32": "icons/VideoQueue-32.png",
+      "48": "icons/VideoQueue-48.png",
+      "64": "icons/VideoQueue-64.png",
+      "128": "icons/VideoQueue-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/VideoQueue-16.png",
+    "24": "icons/VideoQueue-24.png",
+    "32": "icons/VideoQueue-32.png",
+    "48": "icons/VideoQueue-48.png",
+    "64": "icons/VideoQueue-64.png",
+    "128": "icons/VideoQueue-128.png"
+  },
+  "description": "Скачивайте видео, отдельные фрагменты и аудио. Выбирайте качество и добавляйте несколько ссылок в очередь."
+}

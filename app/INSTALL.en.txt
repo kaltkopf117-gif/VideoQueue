@@ -1,0 +1,47 @@
+﻿Install VideoQueue in Google Chrome
+Windows 10 or 11 • Internet access required
+
+First, find install.cmd
+Right-click the downloaded ZIP file and choose Extract All. Open the extracted
+folder. If you downloaded the source from GitHub, open the app folder inside it.
+If you downloaded a release ZIP, install.cmd is in the top folder.
+
+Updating an existing installation
+Finish any downloads and close Chrome. Run install.cmd from the new package.
+Wait for SUCCESS, open chrome://extensions/ and enable Developer mode.
+Click the circular Reload arrow on the VideoQueue card. Skip to step 3.
+
+1. Set up the downloader
+Double-click install.cmd using the same Windows account you use for Chrome.
+The installer checks for Python, yt-dlp, FFmpeg, FFprobe and Deno and uses
+WinGet to install missing components. Wait for SUCCESS and press any key.
+
+2. Add the extension to Chrome
+Open chrome://extensions/ if the installer did not open it for you.
+Turn on Developer mode in the upper right. Click Load unpacked.
+In the folder picker, press Ctrl+L, paste the line below and press Enter.
+
+%LOCALAPPDATA%\VideoQueueChrome\extension
+
+Click Select Folder. The installer copied VideoQueue to this location.
+Keep this folder in place while you use the extension.
+
+3. Check the connection
+Make sure VideoQueue is enabled. Click the puzzle icon on the Chrome toolbar
+and pin VideoQueue. Open it and select “Открыть очередь” (Open queue).
+“Подключено” means the downloader is connected.
+
+4. Start your first download
+Paste one video link per line. Wait for the checks to finish, select the
+format and quality, and choose a folder using “Обзор” (Browse).
+Click “Добавить в очередь” (Add to queue). Files download one at a time.
+
+Troubleshooting
+• FAILED — Open install.log next to install.cmd. If WinGet is missing,
+  install or update App Installer in Microsoft Store and run install.cmd again.
+• Missing manifest.json — Repeat step 2 and select the extension folder
+  at the exact path above.
+• No connection — Click “Повторить подключение” (Reconnect). If this fails,
+  run install.cmd again, then reload VideoQueue on chrome://extensions/.
+  Check %LOCALAPPDATA%\VideoQueueChrome\bridge.log if the problem persists.
+  Remove personal information before sharing logs.

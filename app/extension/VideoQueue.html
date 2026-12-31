@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="icons/VideoQueue-32.png"><title>VideoQueue</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap row"><strong class="brand"><img src="icons/VideoQueue.svg" alt="" width="36" height="36"> VideoQueue</strong><small>2.4.6</small><span class="grow"></span><small id="connection">Подключение…</small><button id="theme" title="Сменить тему"></button></div></header>
+<main class="wrap">
+<div id="warn" role="alert"></div>
+<div class="row"><h1>Новая загрузка</h1><div class="grow"></div><div id="sites" class="row"></div></div>
+<section>
+<div class="input"><textarea id="urls" aria-describedby="batchHelp" aria-label="Ссылки" placeholder="Ссылки на видео или HTTPS-плейлисты .m3u8 и .mpd" spellcheck="false"></textarea><button id="paste">Вставить</button></div>
+<div class="row batch"><small class="grow" id="batchHelp">Для нескольких видео вставьте по одной ссылке на строку. Дождитесь проверки и нажмите «Добавить в очередь».</small><button id="streamOpen" class="link">＋ Поток HLS / DASH</button></div>
+<dialog id="streamDialog" aria-labelledby="streamHeading"><form id="streamForm">
+<div class="row"><h2 class="grow" id="streamHeading">Добавить поток</h2><button type="button" class="link" id="streamClose" aria-label="Закрыть">✕</button></div>
+<label>Ссылка на плейлист<input id="streamURL" type="url" required maxlength="8192" placeholder="https://…/master.m3u8" autocomplete="off" spellcheck="false"></label>
+<label>Тип потока<select id="streamType"><option value="">Определить по ссылке</option><option value="hls">HLS · M3U8</option><option value="dash">MPEG-DASH · MPD</option></select></label>
+<small>Если адрес не заканчивается на .m3u8 или .mpd, укажите тип вручную. Поддерживаются записи без DRM.</small>
+<div id="streamError" role="alert" class="error"></div>
+<button class="primary">Добавить для проверки</button>
+</form></dialog>
+<div class="row"><small id="hint" class="grow" aria-live="polite"></small><button class="link" id="retry">Проверить снова</button></div>
+<div id="cards"></div>
+<div class="settings">
+<label>Папка сохранения<div class="row"><input class="grow" id="folder" placeholder="Полный путь к папке"><button id="browse">Обзор</button></div></label>
+<label>Формат для всех<select id="mode"></select></label>
+<label><span id="qualityTitle">Качество до</span><select id="quality"></select></label>
+</div>
+<div id="notice" role="alert"></div>
+<div class="row bottom"><label class="row"><input type="checkbox" id="all" checked>Выбрать все</label><span class="grow"></span><button id="add" class="primary">＋ Добавить в очередь</button></div>
+</section>
+<div class="row"><h2>Очередь</h2><b id="count">0</b><span class="grow"></span><button id="clear" class="link">Убрать готовые</button><button id="pause">Пауза очереди</button></div>
+<section id="queue"><div id="summary"></div><div id="jobs"></div></section>
+<footer>Файлы загружаются по одному. Вкладку можно закрыть, пока Chrome работает.</footer>
+</main>
+<template id="entry"><article><div class="thumb"></div><div class="grow"><div class="source row"></div><h3></h3><small class="meta"></small></div><div class="controls row"></div></article></template>
+<link rel="stylesheet" href="clip.css"><script src="clip.js"></script><script src="media.js"></script><script src="ui.js"></script></html>

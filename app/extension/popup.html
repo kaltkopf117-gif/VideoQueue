@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>VideoQueue · Потоки</title>
+<link rel="stylesheet" href="popup.css">
+<header><img src="icons/VideoQueue.svg" alt="" width="32" height="32">
+<strong>VideoQueue</strong><small>2.4.6</small>
+<button id="open">Открыть очередь <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button><button id="configure" title="Настройки обнаружения" aria-label="Настройки обнаружения">⚙</button></header>
+<main>
+<div class="site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+<b id="domain">Текущая вкладка</b>
+<label class="switch" title="Автоматически искать потоки на этом сайте">Автопоиск<input id="auto" type="checkbox" role="switch" disabled></label></div>
+<section id="signal" role="status" data-state="scan"><span></span><div><b id="heading">Подключаемся к вкладке</b><p id="message"></p></div></section>
+<div class="tools"><h1>Медиафайлы</h1><small id="count">0 / 30</small>
+<button id="clear" disabled>Очистить</button>
+<button id="search" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Искать</button></div>
+<div id="list" role="group" aria-label="Выберите поток"></div>
+<div id="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg><b>Здесь появятся найденные видео</b><p>Окно можно закрыть. Число найденных роликов появится на значке расширения.</p></div>
+
+<div class="below"><button id="preview" hidden>Кадр и сведения</button><button class="clipBtn" id="clipButton" hidden>Фрагмент</button><details id="diag"><summary>Диагностика обнаружения</summary><button id="reportOpen">Открыть отчёт</button><div id="log"></div></details></div>
+<div id="warning" role="alert"></div><button id="reconnect" hidden>Повторить подключение</button>
+</main>
+<footer id="settings" hidden>
+<div class="fields">
+<label>Формат<select id="mode"><option value="mp4">Видео + звук</option><option value="silent">Без звука</option><option value="mp3">Аудио MP3</option><option value="aac">Аудио AAC</option></select></label>
+<label><span id="qLabel">Качество</span><select id="quality"></select></label>
+<label id="langField">Язык звука<select id="lang"></select></label>
+</div>
+<div id="dest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 3h9v11H3Z"/></svg><span id="folder"></span><button id="pick">Изменить</button></div>
+<button id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Добавить в очередь</span></button>
+</footer>
+<template id="row"><button class="card" aria-pressed="false">
+<span class="image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><time></time></span>
+<span class="info"><strong></strong><span class="details"></span><small></small></span>
+<span class="radio"></span></button></template>
+<dialog id="config">
+<form id="filters">
+<div class="top"><strong>Обнаружение медиафайлов</strong><button type="button" id="dismiss" aria-label="Закрыть">✕</button></div>
+<div class="pair">
+<label>Мин. размер, КБ<input id="minimum" type="number" min="0" max="1048576" required></label>
+<label>Лимит на вкладку<input id="limit" type="number" min="1" max="100" required></label>
+</div>
+<label>Минимальная продолжительность, сек.<input id="minSeconds" type="number" min="0" max="86400" step="1" required></label>
+<p>0 секунд отключает фильтр. Видео неизвестной длины остаются видимыми.</p>
+<p>0 КБ отключает фильтр. Потоки HLS, DASH и файлы неизвестного размера остаются в списке.</p>
+<label>Исключённые домены<textarea id="blocked" rows="2" placeholder="example.org, cdn.example.net"></textarea></label>
+<p>Действует на сайты, адреса медиафайлов и поддомены.</p>
+<div class="pair">
+<label>Предпросмотр<select id="previewMode"><option value="none">Выключен</option><option value="poster">Изображение</option><option value="video">Видео по нажатию</option></select></label>
+<label>Качество HLS/DASH<select id="preferred"><option value="0">Максимальное</option><option value="4320">8K</option><option value="2160">4K</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+</div>
+<label class="toggle"><input type="checkbox" id="priority">Воспроизводимое видео в начале списка</label>
+<label class="toggle"><input type="checkbox" id="group">Объединять варианты HLS и DASH одного ролика</label>
+<label class="toggle"><input type="checkbox" id="extended">Поиск во встроенных плеерах и на сторонних серверах</label>
+<p>Нужен доступ ко всем HTTPS-сайтам. Поиск идёт во вкладках, где вы открыли VideoQueue или включили автопоиск.</p>
+<label class="toggle"><input type="checkbox" id="diagnostics">Диагностика обнаружения</label>
+<p id="invalid" role="alert"></p>
+<div class="top actions"><button type="button" id="defaults">Сбросить</button><button id="save">Сохранить и обновить</button></div>
+</form><div id="tip" role="tooltip" hidden></div></dialog>
+<dialog id="report" aria-labelledby="reportTitle">
+<div class="top"><strong id="reportTitle">Отчёт об обнаружении</strong><button id="reportClose">Закрыть</button></div>
+<p>В отчёте видны домены сайтов. Проверьте текст перед отправкой.</p>
+<textarea id="reportText" readonly spellcheck="false" aria-label="Текст отчёта"></textarea>
+<div class="top"><button id="reportCopy">Копировать отчёт</button><small id="copyResult" role="status"></small></div>
+</dialog>
+<dialog id="viewer"><div class="top"><strong>Предпросмотр</strong><button id="close">Закрыть</button></div><video id="player" hidden controls muted playsinline preload="none" crossorigin="anonymous"></video><img id="still" hidden alt="Кадр видео"><b id="clip"></b><p id="facts"></p><p id="note"></p></dialog>
+<script src="preferences.js"></script><link rel="stylesheet" href="clip.css"><script src="clip.js"></script><script src="media.js"></script><script src="popup.js"></script>
+</html>
